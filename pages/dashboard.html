@@ -7,8 +7,32 @@
 <meta name="description" content="ALBRIGHT DIGITAL - Real Operations Dashboard">
 <title>ALBRIGHT DIGITAL | Real Operations Dashboard</title>
 <link rel="stylesheet" href="/albrightdigital-/css/dashboard.css">
+<style>
+  #lockScreen{position:fixed;inset:0;z-index:9999;background:#080d19;display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif}
+  #lockScreen .lock-box{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:28px;width:100%;max-width:360px;text-align:center;color:#fff}
+  #lockScreen h2{margin:0 0 8px;font-size:22px}
+  #lockScreen p{color:#94a3b8;font-size:14px;margin:0 0 16px}
+  #lockScreen input{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;font-size:16px;box-sizing:border-box}
+  #lockScreen button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#38bdf8;color:#020617;font-weight:800;font-size:16px}
+  #lockError{color:#f87171;font-size:13px;margin-top:10px;display:none}
+  #dashboard{display:none}
+</style>
 </head>
 <body>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+  <div class="lock-box">
+    <div style="font-size:40px">⬡</div>
+    <h2>ALBRIGHT<span style="color:#38bdf8">.</span> DASHBOARD</h2>
+    <p>Private - Enter password to continue</p>
+    <input type="password" id="dashPass" placeholder="Dashboard Password" autocomplete="off">
+    <button type="button" onclick="unlockDash()">Unlock Dashboard</button>
+    <div id="lockError">Wrong password. Try recorded.</div>
+    <p style="font-size:12px;margin-top:14px"><a href="/albrightdigital-/pages/index.html" style="color:#94a3b8">← Back to Website</a></p>
+  </div>
+</div>
+
 <div class="dashboard" id="dashboard">
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
@@ -165,6 +189,35 @@
 </footer>
 </div>
 </div>
+<script>
+  // CHANGE YOUR PASSWORD HERE:
+  var DASH_PASSWORD = "Albright@2026*";
+  function unlockDash(){
+    var v = document.getElementById("dashPass").value;
+    if(v === DASH_PASSWORD){
+      sessionStorage.setItem("albright_dash","ok");
+      document.getElementById("lockScreen").style.display="none";
+      document.getElementById("dashboard").style.display="block";
+    } else {
+      document.getElementById("lockError").style.display="block";
+      var c = parseInt(localStorage.getItem("wrongPassCount")||"0")+1;
+      localStorage.setItem("wrongPassCount", c);
+      // log attempt
+      try{
+        var logs = JSON.parse(localStorage.getItem("securityLogs")||"[]");
+        logs.push({type:"Wrong Password", details:"Wrong dashboard password try at "+new Date().toLocaleString(), time:Date.now()});
+        localStorage.setItem("securityLogs", JSON.stringify(logs));
+      }catch(e){}
+    }
+  }
+  document.getElementById("dashPass").addEventListener("keydown", function(e){ if(e.key==="Enter") unlockDash(); });
+  if(sessionStorage.getItem("albright_dash")==="ok"){
+    document.getElementById("lockScreen").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+  }
+  var _logout = document.getElementById("logoutBtn");
+  if(_logout){ _logout.addEventListener("click", function(){ sessionStorage.removeItem("albright_dash"); location.reload(); }); }
+</script>
 <script src="/albrightdigital-/js/tracker.js"></script>
 <script src="/albrightdigital-/js/auth.js"></script>
 <script src="/albrightdigital-/js/dashboard.js"></script>
