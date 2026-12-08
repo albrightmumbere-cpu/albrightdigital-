@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Logout - just go to home
   const logoutBtn = $("logoutBtn");
   if (logoutBtn) logoutBtn.addEventListener("click", () => {
-    window.location.href = "/albright-digital/frontend/pages/index.html";
+    window.location.href = "/albrightdigital-/pages/index.html";
   });
 
   // Notification button -> visitors
