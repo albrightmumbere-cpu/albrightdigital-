@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+
+  <meta name="description" content="Contact ALBRIGHT DIGITAL about web development, cybersecurity and digital solutions.">
+
+  <title>Contact Us | ALBRIGHT DIGITAL</title>
+
+  <link rel="stylesheet" href="/albright-digital/frontend/css/contact.css">
+</head>
+
+<body>
+
+  <header class="header">
+
+    <a href="/albright-digital/frontend/pages/index.html" class="logo">
+      ALBRIGHT<span>.</span>
+    </a>
+
+    <button
+      class="menu-btn"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false">
+      ☰
+    </button>
+
+    <!-- NAV LINKS - IN ORDER -->
+    <nav id="navbar">
+      <a href="/albright-digital/frontend/pages/index.html">Home</a>
+      <a href="/albright-digital/frontend/pages/about.html">About</a>
+      <a href="/albright-digital/frontend/pages/services.html">Services</a>
+      <a href="/albright-digital/frontend/pages/projects.html">Projects</a>
+      <a href="/albright-digital/frontend/pages/messages.html">Messages</a>
+      <a href="/albright-digital/frontend/pages/contact.html" class="active">Contact</a>
+      <a href="/albright-digital/frontend/pages/dashboard.html">Dashboard</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <section class="contact-hero">
+      <p class="eyebrow">LET'S CONNECT</p>
+
+      <h1>
+        Let's Talk About
+        <span>Your Next Project.</span>
+      </h1>
+
+      <p>
+        Have an idea, a question or a project in mind?
+        Send us a message and let's explore what we can build together.
+      </p>
+    </section>
+
+    <section class="contact-container">
+
+      <div class="contact-info">
+
+        <p class="eyebrow">CONTACT INFORMATION</p>
+
+        <h2>Get in <span>Touch.</span></h2>
+
+        <p class="info-description">
+          Choose a contact method or send us a message
+          using the form. We look forward to hearing from you.
+        </p>
+
+        <div class="info-card">
+          <div class="info-icon">✉</div>
+          <div>
+            <h3>Email</h3>
+            <p>Use our contact form to send an enquiry.</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">⌘</div>
+          <div>
+            <h3>Our Services</h3>
+            <p>Web development, software and digital security.</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">◈</div>
+          <div>
+            <h3>Location</h3>
+            <p>Uganda</p>
+          </div>
+        </div>
+
+        <div class="contact-socials">
+          <h3>Explore ALBRIGHT DIGITAL</h3>
+          <a href="/albright-digital/frontend/pages/about.html">About Us →</a>
+          <a href="/albright-digital/frontend/pages/services.html">Our Services →</a>
+          <a href="/albright-digital/frontend/pages/projects.html">Our Projects →</a>
+        </div>
+
+      </div>
+
+      <div class="contact-form-box">
+
+        <div class="form-heading">
+          <p class="eyebrow">SEND A MESSAGE</p>
+          <h2>Start a <span>Conversation.</span></h2>
+          <p>Complete the form below and tell us about your enquiry.</p>
+        </div>
+
+        <form id="contactForm">
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="name"
+                placeholder="Enter your name"
+                autocomplete="name"
+                maxlength="100"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">WhatsApp / Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+256 7XX XXX XXX"
+                autocomplete="tel"
+                maxlength="25"
+                required>
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              maxlength="150"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+
+            <select id="subject" name="subject" required>
+              <option value="">Choose a subject</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="Software Solutions">Software Solutions</option>
+              <option value="Digital Innovation">Digital Innovation</option>
+              <option value="General Enquiry">General Enquiry</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Tell us about your project or enquiry..."
+              maxlength="5000"
+              required></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="submit-btn">
+            Send to WhatsApp <span>→</span>
+          </button>
+
+          <p
+            id="formStatus"
+            class="form-status"
+            role="status"
+            aria-live="polite">
+          </p>
+
+          <p class="form-note">
+            Your information will be used to respond to your enquiry.
+          </p>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <section class="contact-bottom">
+
+      <p class="eyebrow">ALBRIGHT DIGITAL</p>
+
+      <h2>
+        Let's Build Something
+        <span>Meaningful.</span>
+      </h2>
+
+      <p>
+        Explore our services and discover what is possible
+        with technology.
+      </p>
+
+      <a href="/albright-digital/frontend/pages/services.html" class="secondary-btn">
+        Explore Our Services →
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <a href="/albright-digital/frontend/pages/index.html" class="logo">
+      ALBRIGHT<span>.</span>
+    </a>
+
+    <!-- FOOTER LINKS - IN ORDER -->
+    <div class="footer-links">
+      <a href="/albright-digital/frontend/pages/index.html">Home</a>
+      <a href="/albright-digital/frontend/pages/about.html">About</a>
+      <a href="/albright-digital/frontend/pages/services.html">Services</a>
+      <a href="/albright-digital/frontend/pages/projects.html">Projects</a>
+      <a href="/albright-digital/frontend/pages/messages.html">Messages</a>
+      <a href="/albright-digital/frontend/pages/contact.html">Contact</a>
+      <a href="/albright-digital/frontend/pages/dashboard.html">Admin</a>
+    </div>
+
+    <p>
+      © <span id="currentYear">2026</span>
+      ALBRIGHT DIGITAL. Built for the future.
+    </p>
+
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="/albright-digital/frontend/js/contact.js"></script>
+  <script src="/albright-digital/frontend/js/tracker.js"></script>
+
+</body>
+</html>

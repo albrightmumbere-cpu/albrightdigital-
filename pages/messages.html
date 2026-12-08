@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Read official announcements, updates and important notices from ALBRIGHT DIGITAL.">
+  <title>Messages & Announcements | ALBRIGHT DIGITAL</title>
+  <link rel="stylesheet" href="/albright-digital/frontend/css/messages.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <a href="/albright-digital/frontend/pages/index.html" class="logo">ALBRIGHT<span>.</span></a>
+    <button class="menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <!-- NAV LINKS - IN ORDER -->
+    <nav id="navbar">
+      <a href="/albright-digital/frontend/pages/index.html">Home</a>
+      <a href="/albright-digital/frontend/pages/about.html">About</a>
+      <a href="/albright-digital/frontend/pages/services.html">Services</a>
+      <a href="/albright-digital/frontend/pages/projects.html">Projects</a>
+      <a href="/albright-digital/frontend/pages/messages.html" class="active">Messages</a>
+      <a href="/albright-digital/frontend/pages/contact.html">Contact</a>
+      <a href="/albright-digital/frontend/pages/dashboard.html">Dashboard</a>
+    </nav>
+  </header>
+  <main>
+    <!-- HERO -->
+    <section class="messages-hero">
+      <div class="hero-content">
+        <span class="eyebrow"><span class="live-dot"></span> OFFICIAL COMMUNICATION CENTER</span>
+        <h1>Messages & <span>Announcements.</span></h1>
+        <p>Stay informed with the latest news, announcements, service updates and important information from ALBRIGHT DIGITAL.</p>
+        <div class="hero-actions">
+          <a href="#announcements" class="primary-btn">View Announcements →</a>
+          <button id="refreshBtn" class="refresh-btn" type="button">↻ Refresh</button>
+        </div>
+      </div>
+      <div class="hero-decoration">
+        <div class="message-icon">✉</div>
+        <div class="decoration-circle circle-one"></div>
+        <div class="decoration-circle circle-two"></div>
+      </div>
+    </section>
+    <!-- STATUS -->
+    <section class="status-section">
+      <div class="status-card"><span class="status-icon">◈</span><div><strong id="announcementCount">0</strong><p>Announcements</p></div></div>
+      <div class="status-card"><span class="status-icon">◉</span><div><strong id="latestDate">--</strong><p>Latest Update</p></div></div>
+      <div class="status-card"><span class="status-icon">✓</span><div><strong>Official</strong><p>Information Center</p></div></div>
+    </section>
+    <!-- ANNOUNCEMENTS - PEOPLE JUST READ HERE -->
+    <section class="announcements-section" id="announcements">
+      <div class="section-heading">
+        <div><span class="eyebrow">STAY INFORMED</span><h2>Latest <span>Updates.</span></h2><p>Discover what's happening at ALBRIGHT DIGITAL.</p></div>
+        <div class="search-box"><span>⌕</span><input type="search" id="announcementSearch" placeholder="Search announcements..." aria-label="Search announcements"></div>
+      </div>
+      <!-- FILTERS -->
+      <div class="filter-list" id="filterList">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="general">General</button>
+        <button class="filter-btn" data-filter="news">Company News</button>
+        <button class="filter-btn" data-filter="services">Services</button>
+        <button class="filter-btn" data-filter="security">Security Alerts</button>
+        <button class="filter-btn" data-filter="maintenance">Maintenance</button>
+      </div>
+      <!-- ANNOUNCEMENT LIST -->
+      <div class="announcement-grid" id="announcementList" aria-live="polite"><div class="loading-message">Loading announcements...</div></div>
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">✉</div>
+        <h3>No announcements found</h3>
+        <p>There are no announcements matching your search. Please check again later.</p>
+      </div>
+    </section>
+    <!-- NOTIFICATION CTA -->
+    <section class="notification-section">
+      <div><span class="eyebrow">ALBRIGHT DIGITAL</span><h2>Stay Connected. <span>Stay Informed.</span></h2><p>Visit our website regularly for new updates, service announcements and important information.</p></div>
+      <a href="/albright-digital/frontend/pages/contact.html" class="primary-btn">Contact Us →</a>
+    </section>
+  </main>
+  <!-- FOOTER -->
+  <footer>
+    <a href="/albright-digital/frontend/pages/index.html" class="logo">ALBRIGHT<span>.</span></a>
+    <!-- FOOTER LINKS - IN ORDER -->
+    <div class="footer-links">
+      <a href="/albright-digital/frontend/pages/index.html">Home</a>
+      <a href="/albright-digital/frontend/pages/about.html">About</a>
+      <a href="/albright-digital/frontend/pages/services.html">Services</a>
+      <a href="/albright-digital/frontend/pages/projects.html">Projects</a>
+      <a href="/albright-digital/frontend/pages/messages.html">Messages</a>
+      <a href="/albright-digital/frontend/pages/contact.html">Contact</a>
+      <a href="/albright-digital/frontend/pages/dashboard.html">Admin</a>
+    </div>
+    <p>© <span id="currentYear">2026</span> ALBRIGHT DIGITAL. Built for the future.</p>
+  </footer>
+  <button id="backToTop" aria-label="Back to top">↑</button>
+  <script src="/albright-digital/frontend/js/messages.js"></script>
+  <script src="/albright-digital/frontend/js/tracker.js"></script>
+  
+</body>
+</html>

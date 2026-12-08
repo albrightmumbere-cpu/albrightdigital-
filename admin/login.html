@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#080d19">
+
+  <meta name="description"
+    content="ALBRIGHT DIGITAL secure administrator login portal.">
+
+  <title>ALBRIGHT DIGITAL | Admin Login</title>
+
+  <!-- Login stylesheet -->
+  <link rel="stylesheet" href="/albright-digital/frontend/css/login.css">
+</head>
+
+<body>
+
+  <main class="login-container">
+
+    <!-- Brand -->
+    <div class="login-logo">AD</div>
+
+    <h1>ALBRIGHT DIGITAL</h1>
+
+    <p class="subtitle">
+      Secure Administrator Access
+    </p>
+
+    <!-- Login form -->
+    <form id="loginForm">
+
+      <label for="username">
+        Administrator Username
+      </label>
+
+      <input
+        type="text"
+        id="username"
+        name="username"
+        placeholder="Enter your username"
+        autocomplete="username"
+        required
+      >
+
+      <label for="password">
+        Password
+      </label>
+
+      <div class="password-box">
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="button"
+          id="togglePassword"
+          aria-label="Show password"
+        >
+          Show
+        </button>
+
+      </div>
+
+      <!-- Login feedback -->
+      <p
+        id="loginMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="login-button"
+      >
+        LOGIN TO DASHBOARD
+      </button>
+
+    </form>
+
+    <p class="footer">
+      ALBRIGHT DIGITAL © 2026
+      <br>
+      Administrator Portal
+    </p>
+
+  </main>
+
+  <!-- Authentication JavaScript -->
+  <script src="/albright-digital/frontend/js/auth.js"></script>
+  <script src="/albright-digital/frontend/js/tracker.js"></script>
+
+</body>
+</html>

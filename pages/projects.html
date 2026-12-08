@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+
+  <meta name="description" content="Explore digital projects and technology work from ALBRIGHT DIGITAL.">
+
+  <title>Our Projects | ALBRIGHT DIGITAL</title>
+
+  <link rel="stylesheet" href="/albright-digital/frontend/css/projects.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <a href="/albright-digital/frontend/pages/index.html" class="logo">
+      ALBRIGHT<span>.</span>
+    </a>
+
+    <button class="menu-btn" id="menuToggle"
+      aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <!-- NAV LINKS - IN ORDER -->
+    <nav id="navbar">
+      <a href="/albright-digital/frontend/pages/index.html">Home</a>
+      <a href="/albright-digital/frontend/pages/about.html">About</a>
+      <a href="/albright-digital/frontend/pages/services.html">Services</a>
+      <a href="/albright-digital/frontend/pages/projects.html" class="active">Projects</a>
+      <a href="/albright-digital/frontend/pages/messages.html">Messages</a>
+      <a href="/albright-digital/frontend/pages/contact.html">Contact</a>
+      <a href="/albright-digital/frontend/pages/dashboard.html">Dashboard</a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="projects-hero">
+
+      <div class="hero-content">
+
+        <p class="eyebrow">OUR DIGITAL WORK</p>
+
+        <h1>
+          Ideas Become
+          <span>Digital Reality.</span>
+        </h1>
+
+        <p>
+          Explore technology projects, web experiences,
+          application interfaces and digital solutions
+          developed under ALBRIGHT DIGITAL.
+        </p>
+
+        <a href="#portfolio" class="btn primary">
+          Explore Projects →
+        </a>
+
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=85"
+          alt="Technology development team">
+      </div>
+
+    </section>
+
+    <!-- INTRO -->
+    <section class="portfolio-intro">
+
+      <p class="eyebrow">OUR PORTFOLIO</p>
+
+      <h2>
+        Building the
+        <span>Future with Technology.</span>
+      </h2>
+
+      <p>
+        Discover our digital work across website development,
+        cybersecurity interfaces, software and innovation.
+      </p>
+
+    </section>
+
+    <!-- PROJECT PORTFOLIO -->
+    <section class="portfolio-section" id="portfolio">
+
+      <div class="portfolio-heading">
+        <div>
+          <p class="eyebrow">PROJECT COLLECTION</p>
+          <h2>Featured <span>Projects</span></h2>
+        </div>
+
+        <p id="projectCount">6 projects</p>
+      </div>
+
+      <!-- SEARCH -->
+      <div class="project-search">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="projectSearch"
+          placeholder="Search projects..."
+          aria-label="Search projects">
+      </div>
+
+      <!-- FILTERS -->
+      <div class="filter-buttons">
+
+        <button class="filter-btn active" data-filter="all">
+          All Projects
+        </button>
+
+        <button class="filter-btn" data-filter="web">
+          Web Development
+        </button>
+
+        <button class="filter-btn" data-filter="security">
+          Security
+        </button>
+
+        <button class="filter-btn" data-filter="apps">
+          Applications
+        </button>
+
+        <button class="filter-btn" data-filter="innovation">
+          Innovation
+        </button>
+
+      </div>
+
+      <!-- PROJECT GRID -->
+      <div class="project-grid" id="projectGrid">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card" data-category="web">
+
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
+              alt="Website dashboard interface">
+
+            <span class="project-tag">WEB DEVELOPMENT</span>
+          </div>
+
+          <div class="project-info">
+
+            <span class="project-number">PROJECT 01</span>
+
+            <h3>ALBRIGHT Digital Website</h3>
+
+            <p>
+              A responsive digital platform showcasing
+              technology services, company information
+              and digital projects.
+            </p>
+
+            <div class="project-footer">
+              <span>HTML • CSS • JavaScript</span>
+              <a href="/albright-digital/frontend/pages/index.html">View Website ↗</a>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card" data-category="security">
+
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=85"
+              alt="Cybersecurity technology">
+
+            <span class="project-tag">SECURITY</span>
+          </div>
+
+          <div class="project-info">
+
+            <span class="project-number">PROJECT 02</span>
+
+            <h3>Security Center</h3>
+
+            <p>
+              A defensive security dashboard concept
+              for organizing security events, monitoring
+              information and reviewing alerts.
+            </p>
+
+            <div class="project-footer">
+              <span>Security • Dashboard</span>
+              <a href="/albright-digital/frontend/pages/dashboard.html">Admin Panel ↗</a>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card" data-category="apps">
+
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85"
+              alt="Technology hardware">
+
+            <span class="project-tag">APPLICATIONS</span>
+          </div>
+
+          <div class="project-info">
+
+            <span class="project-number">PROJECT 03</span>
+
+            <h3>Smart Applications</h3>
+
+            <p>
+              A collection of application concepts
+              designed to make everyday digital tasks
+              easier and more efficient.
+            </p>
+
+            <div class="project-footer">
+              <span>JavaScript • UI Design</span>
+              <a href="/albright-digital/frontend/pages/contact.html">Discuss Project ↗</a>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- PROJECT 4 -->
+        <article class="project-card" data-category="apps">
+
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=85"
+              alt="Mobile application interface">
+
+            <span class="project-tag">APPLICATIONS</span>
+          </div>
+
+          <div class="project-info">
+
+            <span class="project-number">PROJECT 04</span>
+
+            <h3>Messaging Platform</h3>
+
+            <p>
+              A messaging interface concept for organizing
+              conversations and communication between users.
+            </p>
+
+            <div class="project-footer">
+              <span>Web Apps • Communication</span>
+              <a href="/albright-digital/frontend/pages/messages.html">Messages ↗</a>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- PROJECT 5 -->
+        <article class="project-card" data-category="innovation">
+
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=85"
+              alt="Global digital network">
+
+            <span class="project-tag">INNOVATION</span>
+          </div>
+
+          <div class="project-info">
+
+            <span class="project-number">PROJECT 05</span>
+
+            <h3>Digital Systems</h3>
+
+            <p>
+              Connected digital tools and interface concepts
+              for organizing information and improving workflows.
+            </p>
+
+            <div class="project-footer">
+              <span>Technology • Innovation</span>
+              <a href="/albright-digital/frontend/pages/contact.html">Discuss Project ↗</a>
+            </div>
+
+          </div>
+
+        </article>
+
+        <!-- PROJECT 6 -->
+        <article class="project-card" data-category="web">
+
+          <div class="project-image">
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+              alt="Web developer coding">
+
+            <span class="project-tag">WEB DEVELOPMENT</span>
+          </div>
+
+          <div class="project-info">
+
+            <span class="project-number">PROJECT 06</span>
+
+            <h3>Responsive Web Interfaces</h3>
+
+            <p>
+              Mobile-friendly web layouts with modern
+              navigation, responsive components and
+              glassmorphism styling.
+            </p>
+
+            <div class="project-footer">
+              <span>HTML • CSS • Responsive UI</span>
+              <a href="/albright-digital/frontend/pages/contact.html">Discuss Project ↗</a>
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+      <!-- EMPTY SEARCH MESSAGE -->
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No projects found</h3>
+        <p>Try another search or select a different category.</p>
+      </div>
+
+    </section>
+
+    <!-- CTA -->
+    <section class="projects-cta">
+
+      <p class="eyebrow">HAVE AN IDEA?</p>
+
+      <h2>
+        Your Project Could Be
+        <span>Next.</span>
+      </h2>
+
+      <p>
+        Let's work together to turn your idea into
+        a useful digital solution.
+      </p>
+
+      <a href="/albright-digital/frontend/pages/contact.html" class="btn primary">
+        Start a Project →
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a href="/albright-digital/frontend/pages/index.html" class="logo">
+      ALBRIGHT<span>.</span>
+    </a>
+
+    <!-- FOOTER LINKS - IN ORDER -->
+    <div class="footer-links">
+      <a href="/albright-digital/frontend/pages/index.html">Home</a>
+      <a href="/albright-digital/frontend/pages/about.html">About</a>
+      <a href="/albright-digital/frontend/pages/services.html">Services</a>
+      <a href="/albright-digital/frontend/pages/projects.html">Projects</a>
+      <a href="/albright-digital/frontend/pages/messages.html">Messages</a>
+      <a href="/albright-digital/frontend/pages/contact.html">Contact</a>
+      <a href="/albright-digital/frontend/pages/dashboard.html">Admin</a>
+    </div>
+
+    <p>
+      © <span id="currentYear">2026</span>
+      ALBRIGHT DIGITAL. Built for the future.
+    </p>
+
+  </footer>
+
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="/albright-digital/frontend/js/projects.js"></script>
+  <script src="/albright-digital/frontend/js/tracker.js"></script>
+
+</body>
+</html>

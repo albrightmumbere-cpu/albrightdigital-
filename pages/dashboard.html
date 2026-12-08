@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="ALBRIGHT DIGITAL - Real Operations Dashboard">
+<title>ALBRIGHT DIGITAL | Real Operations Dashboard</title>
+<link rel="stylesheet" href="/albright-digital/frontend/css/dashboard.css">
+</head>
+<body>
+<div class="dashboard" id="dashboard">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brand-icon">A</div><div><h2>ALBRIGHT<span>.</span></h2><small>REAL OPERATIONS</small></div></div>
+<div class="sidebar-label">CONTROL CENTER</div>
+<nav class="sidebar-nav" id="sidebarNav">
+<a href="#overview" class="nav-link active" data-section="overview"><span>◈</span> Overview</a>
+<a href="#pages" class="nav-link" data-section="pages"><span>◎</span> My Pages</a>
+<a href="#visitors" class="nav-link" data-section="visitors"><span>👁</span> Visitors <span class="nav-count" id="visitorBadge">0</span></a>
+<a href="#analytics" class="nav-link" data-section="analytics"><span>📊</span> Analytics / Graphs</a>
+<a href="#announcements" class="nav-link" data-section="announcements"><span>◉</span> Write Announcement</a>
+<a href="#security" class="nav-link" data-section="security"><span>⬡</span> Security Log</a>
+<a href="#contacts" class="nav-link" data-section="contacts"><span>✉</span> Contact Center</a>
+<a href="#websites" class="nav-link" data-section="websites"><span>🌐</span> My Websites</a>
+</nav>
+<div class="sidebar-bottom">
+<div class="sidebar-status"><span class="status-indicator"></span> LIVE - Tracking ON</div>
+<a href="/albright-digital/frontend/pages/index.html" class="website-link">↗ Visit Main Website</a>
+<button type="button" class="logout-btn" id="logoutBtn">⇥ Logout</button>
+</div>
+</aside>
+
+<div class="main-area">
+<header class="topbar">
+<div class="topbar-left">
+<button type="button" class="menu-toggle" id="menuToggle">☰</button>
+<div><p class="topbar-label">ALBRIGHT DIGITAL</p><h1 id="pageTitle">Overview</h1></div>
+</div>
+<div class="topbar-actions">
+<span class="local-indicator"><span></span> LIVE TRACKING</span>
+<button type="button" class="notification-button" id="notificationButton">♢ <span id="topNotificationCount">0</span></button>
+<div class="admin-profile"><div class="profile-avatar">A</div><div class="profile-details"><strong>Administrator</strong><small>Platform Manager</small></div></div>
+</div>
+</header>
+
+<main class="content">
+
+<!-- ============ OVERVIEW ============ -->
+<section class="dashboard-section active" id="overview">
+<div class="welcome-panel"><div><span class="section-eyebrow">REAL OPERATIONS</span><h2>Welcome, Admin.</h2><p>This dashboard is now REAL. It tracks who tapped, when, and what they did. Silent panel — visitors don't see it, only you see it.</p><div class="welcome-meta"><span>◉ Live Dashboard</span><span id="currentDate">Loading date...</span></div></div><div class="welcome-symbol">A<span>.</span></div></div>
+
+<div class="stats-grid">
+<article class="stat-card"><div class="stat-top"><span>Total Taps / Visits</span><span class="stat-icon blue">👁</span></div><h3 id="totalVisits">0</h3><small>People who opened your site</small></article>
+<article class="stat-card"><div class="stat-top"><span>Today's Taps</span><span class="stat-icon green">✓</span></div><h3 id="todayVisits">0</h3><small>Taps today</small></article>
+<article class="stat-card"><div class="stat-top"><span>Wrong Password Tries</span><span class="stat-icon red">!</span></div><h3 id="wrongPassCount">0</h3><small>Security attempts</small></article>
+<article class="stat-card"><div class="stat-top"><span>Announcements</span><span class="stat-icon purple">◉</span></div><h3 id="totalAnnouncements">0</h3><small>Published to Messages</small></article>
+</div>
+
+<div class="section-heading"><div><span class="section-eyebrow">GRAPHS</span><h2>Page Taps - Bar Graph</h2></div></div>
+<div class="panel"><canvas id="barChart" width="600" height="220" style="width:100%;max-width:700px;"></canvas><p style="color:#94a3b8;font-size:13px;margin-top:10px;">Bar graph: How many times each page was tapped.</p></div>
+
+<div class="section-heading"><div><span class="section-eyebrow">GRAPHS</span><h2>Visitors - Line Graph</h2></div></div>
+<div class="panel"><canvas id="lineChart" width="600" height="220" style="width:100%;max-width:700px;"></canvas><p style="color:#94a3b8;font-size:13px;margin-top:10px;">Line graph: Visitors over last 7 days.</p></div>
+
+<div class="section-heading"><div><span class="section-eyebrow">QUICK ACCESS</span><h2>Operations</h2></div><button type="button" class="text-button" data-go="visitors">View all visitors →</button></div>
+<div class="quick-actions">
+<button type="button" class="quick-action" data-go="announcements"><span>◉</span><strong>Write Announcement</strong><small>People read on Messages</small></button>
+<button type="button" class="quick-action" data-go="pages"><span>◎</span><strong>Manage Pages</strong><small>See taps per page</small></button>
+<button type="button" class="quick-action" data-go="security"><span>⬡</span><strong>Security Log</strong><small>Wrong password tries</small></button>
+<button type="button" class="quick-action" data-go="visitors"><span>👁</span><strong>Visitors</strong><small>Who tapped, when</small></button>
+</div>
+</section>
+
+<!-- ============ MY PAGES - MANAGE ALL PAGES ============ -->
+<section class="dashboard-section" id="pages">
+<div class="page-intro"><span class="section-eyebrow">PAGE MANAGEMENT</span><h2>My Pages</h2><p>All your pages in one place. See taps, open page, edit announcement for that page.</p></div>
+<div class="panel">
+<table style="width:100%;border-collapse:collapse;color:#e2e8f0;font-size:14px;">
+<tr style="text-align:left;color:#94a3b8;"><th style="padding:10px;">Page</th><th style="padding:10px;">Taps</th><th style="padding:10px;">Last Tap</th><th style="padding:10px;">Action</th></tr>
+<tr><td style="padding:10px;">🏠 Home</td><td style="padding:10px;"><b id="tap-index">0</b></td><td style="padding:10px;" id="last-index">--</td><td style="padding:10px;"><a href="/albright-digital/frontend/pages/index.html" class="text-button">Open →</a></td></tr>
+<tr><td style="padding:10px;">ℹ️ About</td><td style="padding:10px;"><b id="tap-about">0</b></td><td style="padding:10px;" id="last-about">--</td><td style="padding:10px;"><a href="/albright-digital/frontend/pages/about.html" class="text-button">Open →</a></td></tr>
+<tr><td style="padding:10px;">⚙️ Services</td><td style="padding:10px;"><b id="tap-services">0</b></td><td style="padding:10px;" id="last-services">--</td><td style="padding:10px;"><a href="/albright-digital/frontend/pages/services.html" class="text-button">Open →</a></td></tr>
+<tr><td style="padding:10px;">💼 Projects</td><td style="padding:10px;"><b id="tap-projects">0</b></td><td style="padding:10px;" id="last-projects">--</td><td style="padding:10px;"><a href="/albright-digital/frontend/pages/projects.html" class="text-button">Open →</a></td></tr>
+<tr><td style="padding:10px;">✉️ Messages</td><td style="padding:10px;"><b id="tap-messages">0</b></td><td style="padding:10px;" id="last-messages">--</td><td style="padding:10px;"><a href="/albright-digital/frontend/pages/messages.html" class="text-button">Open →</a></td></tr>
+<tr><td style="padding:10px;">📞 Contact</td><td style="padding:10px;"><b id="tap-contact">0</b></td><td style="padding:10px;" id="last-contact">--</td><td style="padding:10px;"><a href="/albright-digital/frontend/pages/contact.html" class="text-button">Open →</a></td></tr>
+<tr><td style="padding:10px;">📊 Dashboard</td><td style="padding:10px;"><b id="tap-dashboard">0</b></td><td style="padding:10px;" id="last-dashboard">--</td><td style="padding:10px;"><a href="/albright-digital/frontend/pages/dashboard.html" class="text-button">Open →</a></td></tr>
+</table>
+</div>
+</section>
+
+<!-- ============ VISITORS - SILENT PANEL ============ -->
+<section class="dashboard-section" id="visitors">
+<div class="page-intro"><span class="section-eyebrow">SILENT PANEL - ONLY YOU SEE THIS</span><h2>Visitors Log</h2><p>Every time someone taps your site, it shows here: what page, what time, what device.</p></div>
+<div class="panel">
+<div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;"><button type="button" class="secondary-button" id="refreshVisitors">↻ Refresh Visitors</button><button type="button" class="danger-button" id="clearVisitors">Clear Log</button></div>
+<div id="visitorList" class="record-list"><p class="empty-message">No visitors yet. When someone opens your site, they will appear here.</p></div>
+</div>
+<div class="panel info-panel"><h3>How tracking works</h3><p>Each page has a silent tracker. When a person opens Home, About, Services etc, it saves: page name + time + device, to your dashboard. They don't see it.</p></div>
+</section>
+
+<!-- ============ ANALYTICS ============ -->
+<section class="dashboard-section" id="analytics">
+<div class="page-intro"><span class="section-eyebrow">ANALYTICS</span><h2>Graphs</h2><p>Bar graph + Line graph for all taps.</p></div>
+<div class="panel"><h3>Most Tapped Page</h3><p id="mostTapped" style="font-size:18px;font-weight:800;color:#38bdf8;">--</p><p style="color:#94a3b8;">This page got the most taps.</p></div>
+<div class="panel"><h3>Bar Graph - Taps Per Page</h3><canvas id="barChart2" width="600" height="220" style="width:100%;max-width:700px;"></canvas></div>
+<div class="panel"><h3>Line Graph - Last 7 Days</h3><canvas id="lineChart2" width="600" height="220" style="width:100%;max-width:700px;"></canvas></div>
+</section>
+
+<!-- ============ ANNOUNCEMENTS - ADMIN WRITES HERE ============ -->
+<section class="dashboard-section" id="announcements">
+<div class="page-intro"><span class="section-eyebrow">ADMIN ONLY - WRITE HERE</span><h2>Write Announcement</h2><p>You write here. People just READ on Messages page. They cannot write.</p></div>
+<div class="panel"><div class="panel-heading"><div><h3>✍️ Write New Announcement</h3><p>This will appear on Messages for people to read.</p></div><span class="panel-icon">◉</span></div>
+<form id="announcementForm">
+<input type="hidden" id="announcementId">
+<div class="form-group"><label for="announcementTitle">Title - What is it about?</label><input type="text" id="announcementTitle" placeholder="Example: New Service Launch" maxlength="120" required></div>
+<div class="form-grid"><div class="form-group"><label for="announcementCategory">Category</label><select id="announcementCategory" required><option value="general">General</option><option value="news">Company News</option><option value="services">Services</option><option value="security">Security</option><option value="maintenance">Maintenance</option></select></div><div class="form-group"><label for="announcementPriority">Priority</label><select id="announcementPriority"><option value="normal">Normal</option><option value="important">Important</option><option value="urgent">Urgent</option></select></div></div>
+<div class="form-group"><label for="announcementMessage">Message - Write what people should read</label><textarea id="announcementMessage" rows="6" placeholder="Write your announcement here... People will read this on Messages page." required></textarea></div>
+<button type="submit" class="primary-button">📢 Publish - Show On Messages</button>
+<button type="button" class="secondary-button" id="cancelAnnouncementEdit" hidden>Cancel Edit</button>
+</form></div>
+<div class="section-heading"><div><h2>Your Published Announcements</h2><p>What people see on Messages.</p></div></div>
+<div class="panel"><div id="announcementList" class="record-list"><p class="empty-message">No announcements yet. Write your first one above.</p></div></div>
+<div class="panel info-panel"><h3>Public view</h3><p>Check how it looks for people:</p><a href="/albright-digital/frontend/pages/messages.html" class="text-button">View Messages Page →</a></div>
+</section>
+
+<!-- ============ SECURITY LOG ============ -->
+<section class="dashboard-section" id="security">
+<div class="page-intro"><span class="section-eyebrow">SECURITY OPERATIONS</span><h2>Security Log</h2><p>Shows wrong password tries, suspicious activity, and what time it happened.</p></div>
+<div class="panel"><div class="panel-heading"><div><h3>Record Security Event</h3><p>Document an event for your own records.</p></div></div>
+<form id="securityForm"><div class="form-grid"><div class="form-group"><label for="securityType">Event Type</label><select id="securityType" required><option value="">Select event type</option><option value="Wrong Password">Wrong Password</option><option value="Suspicious Activity">Suspicious Activity</option><option value="Login Concern">Login Concern</option><option value="Website Vulnerability">Website Vulnerability</option><option value="Malware Concern">Malware Concern</option><option value="Other">Other</option></select></div><div class="form-group"><label for="securitySeverity">Severity</label><select id="securitySeverity" required><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option><option value="Critical">Critical</option></select></div></div><div class="form-group"><label for="securityDetails">Event Details</label><textarea id="securityDetails" rows="4" placeholder="Example: Someone tried wrong password at 2:15 PM..." required></textarea></div><button type="submit" class="primary-button">Save Security Event</button></form></div>
+<div class="section-heading"><div><h2>Security Records - Who Did What, When</h2></div><button type="button" class="danger-button" id="clearSecurity">Clear Log</button></div>
+<div class="panel"><div id="securityList" class="record-list"><p class="empty-message">No security events. When someone enters wrong password, it will show here with time.</p></div></div>
+</section>
+
+<!-- ============ CONTACTS ============ -->
+<section class="dashboard-section" id="contacts">
+<div class="page-intro"><span class="section-eyebrow">CONTACT MANAGEMENT</span><h2>Contact Center</h2><p>Messages sent from Contact page.</p></div>
+<div class="panel"><div id="contactList" class="record-list"><p class="empty-message">No contact messages yet.</p></div></div>
+<div class="panel info-panel"><a href="/albright-digital/frontend/pages/contact.html" class="text-button">View Contact Page →</a></div>
+</section>
+
+<!-- ============ WEBSITES ============ -->
+<section class="dashboard-section" id="websites">
+<div class="page-intro"><span class="section-eyebrow">WEBSITE MANAGEMENT</span><h2>My Websites</h2><p>Register websites you own.</p></div>
+<div class="panel"><form id="websiteForm"><div class="form-grid"><div class="form-group"><label for="websiteName">Website Name</label><input type="text" id="websiteName" placeholder="My Business Website" required></div><div class="form-group"><label for="websiteUrl">Website URL</label><input type="url" id="websiteUrl" placeholder="https://example.com" required></div></div><button type="submit" class="primary-button">+ Add Website</button></form></div>
+<div class="panel"><div id="websiteList" class="website-list"><div class="empty-message">No websites yet.</div></div></div>
+</section>
+
+</main>
+<!-- FOOTER -->
+<footer class="dashboard-footer">
+<a href="/albright-digital/frontend/pages/index.html" class="logo">ALBRIGHT<span>.</span></a>
+<div class="footer-links">
+<a href="/albright-digital/frontend/pages/index.html">Home</a>
+<a href="/albright-digital/frontend/pages/about.html">About</a>
+<a href="/albright-digital/frontend/pages/services.html">Services</a>
+<a href="/albright-digital/frontend/pages/projects.html">Projects</a>
+<a href="/albright-digital/frontend/pages/messages.html">Messages</a>
+<a href="/albright-digital/frontend/pages/contact.html">Contact</a>
+<a href="/albright-digital/frontend/pages/dashboard.html">Admin</a>
+</div>
+<p>© 2026 ALBRIGHT DIGITAL. Built for the future.</p>
+<button id="backToTop" aria-label="Back to top">↑</button>
+</footer>
+</div>
+</div>
+<script src="/albright-digital/frontend/js/tracker.js"></script>
+<script src="/albright-digital/frontend/js/auth.js"></script>
+<script src="/albright-digital/frontend/js/dashboard.js"></script>
+</body>
+</html>
