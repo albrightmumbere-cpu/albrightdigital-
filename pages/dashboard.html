@@ -16,6 +16,9 @@
   #lockScreen button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#38bdf8;color:#020617;font-weight:800;font-size:16px}
   #lockError{color:#f87171;font-size:13px;margin-top:10px;display:none}
   #dashboard{display:none}
+  .brand-icon{font-size:14px!important;letter-spacing:1px}
+  .profile-avatar{font-size:13px!important}
+  .welcome-symbol{font-size:48px!important}
 </style>
 </head>
 <body>
@@ -23,7 +26,7 @@
 <!-- LOCK SCREEN -->
 <div id="lockScreen">
   <div class="lock-box">
-    <div style="font-size:40px">⬡</div>
+    <div style="font-size:28px;font-weight:900;letter-spacing:2px;color:#38bdf8">DA</div>
     <h2>ALBRIGHT<span style="color:#38bdf8">.</span> DASHBOARD</h2>
     <p>Private - Enter password to continue</p>
     <input type="password" id="dashPass" placeholder="Dashboard Password" autocomplete="off">
@@ -36,7 +39,7 @@
 <div class="dashboard" id="dashboard">
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
-<div class="brand"><div class="brand-icon">A</div><div><h2>ALBRIGHT<span>.</span></h2><small>REAL OPERATIONS</small></div></div>
+<div class="brand"><div class="brand-icon">DA</div><div><h2>ALBRIGHT<span>.</span></h2><small>REAL OPERATIONS</small></div></div>
 <div class="sidebar-label">CONTROL CENTER</div>
 <nav class="sidebar-nav" id="sidebarNav">
 <a href="#overview" class="nav-link active" data-section="overview"><span>◈</span> Overview</a>
@@ -64,7 +67,7 @@
 <div class="topbar-actions">
 <span class="local-indicator"><span></span> LIVE TRACKING</span>
 <button type="button" class="notification-button" id="notificationButton">♢ <span id="topNotificationCount">0</span></button>
-<div class="admin-profile"><div class="profile-avatar">A</div><div class="profile-details"><strong>Administrator</strong><small>Platform Manager</small></div></div>
+<div class="admin-profile"><div class="profile-avatar">DA</div><div class="profile-details"><strong>Administrator</strong><small>Platform Manager</small></div></div>
 </div>
 </header>
 
@@ -72,7 +75,7 @@
 
 <!-- ============ OVERVIEW ============ -->
 <section class="dashboard-section active" id="overview">
-<div class="welcome-panel"><div><span class="section-eyebrow">REAL OPERATIONS</span><h2>Welcome, Admin.</h2><p>This dashboard is now REAL. It tracks who tapped, when, and what they did. Silent panel — visitors don't see it, only you see it.</p><div class="welcome-meta"><span>◉ Live Dashboard</span><span id="currentDate">Loading date...</span></div></div><div class="welcome-symbol">A<span>.</span></div></div>
+<div class="welcome-panel"><div><span class="section-eyebrow">REAL OPERATIONS</span><h2>Welcome, Admin.</h2><p>This dashboard is now REAL. It tracks who tapped, when, and what they did. Silent panel — visitors don't see it, only you see it.</p><div class="welcome-meta"><span>◉ Live Dashboard</span><span id="currentDate">Loading date...</span></div></div><div class="welcome-symbol">DA<span>.</span></div></div>
 
 <div class="stats-grid">
 <article class="stat-card"><div class="stat-top"><span>Total Taps / Visits</span><span class="stat-icon blue">👁</span></div><h3 id="totalVisits">0</h3><small>People who opened your site</small></article>
@@ -202,7 +205,6 @@
       document.getElementById("lockError").style.display="block";
       var c = parseInt(localStorage.getItem("wrongPassCount")||"0")+1;
       localStorage.setItem("wrongPassCount", c);
-      // log attempt
       try{
         var logs = JSON.parse(localStorage.getItem("securityLogs")||"[]");
         logs.push({type:"Wrong Password", details:"Wrong dashboard password try at "+new Date().toLocaleString(), time:Date.now()});
